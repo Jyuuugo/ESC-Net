@@ -1,5 +1,13 @@
-# Dirs
-pretrained/
+# Model weights and training outputs
+*.pth
+*.pt
+*.ckpt
+/pretrained/*
+!/pretrained/ES.pth
+!/pretrained/ESC.pth
+!/PerceptualSimilarity/models/weights/**/*.pth
+/checkpoint/
+/results/
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -40,6 +48,7 @@ pip-delete-this-directory.txt
 
 # Unit test / coverage reports
 htmlcov/
+.pytest_cache/
 .tox/
 .coverage
 .coverage.*
@@ -104,10 +113,10 @@ ENV/
 .mypy_cache/
 
 # input data, saved log, checkpoints
-data/
-input/
-saved/
-datasets/
+/data/
+/input/
+/saved/
+/datasets/
 
 # editor, os cache directory
 .vscode/
