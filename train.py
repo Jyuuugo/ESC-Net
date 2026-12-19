@@ -89,7 +89,7 @@ def main(config):
 
 if __name__ == '__main__':
     args = argparse.ArgumentParser(description='PyTorch Template')
-    args.add_argument('-c', '--config', default='/home/afan/event_cnn_minimal-master/config/reconstruction.json', type=str,
+    args.add_argument('-c', '--config', default='config/reconstruction.json', type=str,
                       help='config file path (default: None)')
     args.add_argument('-r', '--resume', default=None, type=str,
                       help='path to latest checkpoint (default: None)')

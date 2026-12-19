@@ -5,3 +5,11 @@ opencv-python
 tqdm
 pandas
 h5py
+numpy
+einops
+pytorch-msssim
+scikit-image
+scipy
+ipython
+tensorboard
+pillow
