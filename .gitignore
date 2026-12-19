@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.env*
+*.pth
+*.pt
+*.h5
+*.ckpt
+*.npz
+*.npy
+*.zip
+checkpoint/
+datasets/
+results/
