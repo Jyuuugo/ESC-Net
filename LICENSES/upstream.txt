@@ -1,12 +1,3 @@
-The model framework is adapted from HyperE2VID.
-https://github.com/ercanburak/HyperE2VID
-
-Related code and design references
-https://github.com/TimoStoff/event_cnn_minimal
-https://github.com/MCG-NKU/SCNet
-
-The following notice applies to the HyperE2VID portions.
-
 MIT License
 
 Copyright (c) 2023 Burak Ercan

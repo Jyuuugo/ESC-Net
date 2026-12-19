@@ -1,0 +1,129 @@
+{
+    "name": "reconstruction",
+    "n_gpu": 1,
+    "arch": {
+        "type": "E2VIDRecurrent",
+        "args": {
+            "unet_kwargs": {
+                "num_bins": 5,
+                "skip_type": "sum",
+                "recurrent_block_type": "convlstm",
+                "num_encoders": 2,
+                "base_num_channels": 16,
+                "num_residual_blocks": 2,
+                "use_upsample_conv": true,
+                "use_sparsefilter_decoder": true,
+                "final_activation": "",
+                "norm": null,
+                "num_attention_heads": 4,
+                "attention_layers": [0]
+            }
+        }
+    },
+    "data_loader": {
+        "type": "HDF5DataLoader",
+        "args": {
+            "data_file": "/path/to/dataset",
+            "batch_size": 12,
+            "shuffle": true,
+            "num_workers": 0,
+            "pin_memory": true,
+            "sequence_kwargs": {
+                "sequence_length": 40,
+                "dataset_type": "DynamicH5Dataset",
+                "proba_pause_when_running": 0.05,
+                "proba_pause_when_paused": 0.9,
+                "normalize_image": false,
+                "noise_kwargs": {
+                    "noise_std": 0.1,
+                    "noise_fraction": 1.0
+                },
+                "hot_pixel_kwargs": {
+                    "hot_pixel_std": 0.1,
+                    "max_hot_pixel_fraction": 0.001
+                },
+                "dataset_kwargs": {
+                    "transforms": {
+                        "RandomCrop": {
+                            "size": 112
+                        },
+                        "RandomFlip": {}
+                    },
+                    "num_bins": 5
+                }
+            }
+        }
+    },
+    "valid_data_loader": {
+        "type": "HDF5DataLoader",
+        "args": {
+            "data_file": "/path/to/dataset",
+            "batch_size": 12,
+            "shuffle": false,
+            "num_workers": 0,
+            "pin_memory": true,
+            "sequence_kwargs": {
+                "sequence_length": 320,
+                "dataset_type": "DynamicH5Dataset",
+                "normalize_image": false,
+                "dataset_kwargs": {
+                    "max_length": 320,
+                    "transforms": {
+                        "CenterCrop": {
+                            "size": 160
+                        }
+                    },
+                    "num_bins": 5,
+                    "combined_voxel_channels": true
+                }
+            }
+        }
+    },
+    "optimizer": {
+        "type": "Adam",
+        "args": {
+            "lr": 0.001,
+            "weight_decay": 0,
+            "amsgrad": true
+        }
+    },
+    "loss_ftns": {
+        "perceptual_loss": {
+            "weight": 1.0,
+            "net": "alex"
+        },
+        "temporal_consistency_loss": {
+            "L0": 2,
+            "weight": 1.0
+        }
+    },
+    "valid_loss": {
+        "perceptual_loss": {
+            "weight": 1.0,
+            "net": "alex"
+        },
+        "ssim_loss": {
+            "weight": 1.0
+        },
+        "mse_loss": {
+            "weight": 1.0
+        }
+    },
+    "lr_scheduler": {
+        "type": "StepLR",
+        "args": {
+            "step_size": 50,
+            "gamma": 1.0
+        }
+    },
+    "trainer": {
+        "epochs": 500,
+        "save_dir": "checkpoint",
+        "save_period": 5,
+        "verbosity": 2,
+        "monitor": "min val_loss",
+        "num_previews": 4,
+        "val_num_previews": 8,
+        "tensorboard": true
+    }
+}

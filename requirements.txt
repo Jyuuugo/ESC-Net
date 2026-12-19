@@ -1,4 +1,7 @@
 torch
-einops
-numpy
+torchvision
+matplotlib
 opencv-python
+tqdm
+pandas
+h5py

@@ -1,14 +1,46 @@
-from math import ceil, floor
+import copy
+import numpy as np
+from math import fabs, ceil, floor
 import torch
+import os
 from torch.nn import ZeroPad2d
+from .default_config import default_config
+
+
+def skip_concat(x1, x2):
+    return torch.cat([x1, x2], dim=1)
 
 
 def skip_sum(x1, x2):
     return x1 + x2
 
 
-def skip_concat(x1, x2):
-    return torch.cat([x1, x2], dim=1)
+def mean(l):
+    return 0 if len(l) == 0 else sum(l) / len(l)
+
+
+def quick_norm(img):
+    return (img - torch.min(img))/(torch.max(img) - torch.min(img) + 1e-5)
+
+
+def robust_min(img, p=5):
+    return np.percentile(img.ravel(), p)
+
+
+def robust_max(img, p=95):
+    return np.percentile(img.ravel(), p)
+
+
+def normalize(img, m=10, M=90):
+    return np.clip((img - robust_min(img, m)) / (robust_max(img, M) - robust_min(img, m)), 0.0, 1.0)
+
+
+def ffmpeg_glob_cmd(input_folder, output_path=None):
+    if output_path is None:
+        output_path = os.path.join(input_folder, 'a_video.mp4')
+    return ['ffmpeg', '-y', '-pattern_type', 'glob', '-i',
+            os.path.join(input_folder, '*.png'), '-framerate', '20',
+            output_path]
 
 
 def optimal_crop_size(max_size, max_subsample_factor, safety_margin=0):
@@ -53,6 +85,15 @@ class CropParameters:
     def crop(self, img):
         return img[..., self.iy0:self.iy1, self.ix0:self.ix1]
 
+
+def format_power(size):
+    power = 1e3
+    n = 0
+    power_labels = {0 : '', 1: 'K', 2: 'M', 3: 'G', 4: 'T'}
+    while size > power:
+        size /= power
+        n += 1
+    return size, power_labels[n]
 
 def recursive_clone(tensor):
     """
